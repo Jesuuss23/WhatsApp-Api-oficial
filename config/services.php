@@ -41,6 +41,10 @@ return [
     'app_secret'            => env('WHATSAPP_APP_SECRET'),
     'verify_token'          => env('WHATSAPP_VERIFY_TOKEN'),
     'graph_version'         => env('WHATSAPP_GRAPH_VERSION', 'v21.0'),
+    // Registro insertado (Embedded Signup): pantalla de prueba de coexistencia.
+    'signup_app_id'         => env('WHATSAPP_SIGNUP_APP_ID', '2637332626781367'),
+    'signup_config_id'      => env('WHATSAPP_SIGNUP_CONFIG_ID'),
+    'signup_sdk_version'    => env('WHATSAPP_SIGNUP_SDK_VERSION', 'v27.0'),
     ],
     'openai' => [
         'api_key' => env('OPENAI_API_KEY'),

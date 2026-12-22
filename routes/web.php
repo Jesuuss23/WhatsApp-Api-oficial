@@ -545,6 +545,8 @@ Route::middleware('auth')->group(function () {
         Route::get('/', [WhatsAppSettingsController::class, 'edit'])->name('edit');
         Route::put('/', [WhatsAppSettingsController::class, 'update'])->name('update');
         Route::post('/test', [WhatsAppSettingsController::class, 'test'])->name('test');
+        // Prueba del registro insertado de Meta en modo coexistencia (muestra el QR). No guarda nada.
+        Route::view('/coexistencia', 'whatsapp-coexistence')->name('coexistence');
         Route::post('/lines', [\App\Http\Controllers\WhatsAppLinesController::class, 'store'])->name('lines.store');
         Route::put('/lines/{line}', [\App\Http\Controllers\WhatsAppLinesController::class, 'update'])->name('lines.update');
         Route::post('/lines/{line}/test', [\App\Http\Controllers\WhatsAppLinesController::class, 'test'])->middleware('throttle:10,1')->name('lines.test');

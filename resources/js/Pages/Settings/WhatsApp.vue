@@ -85,7 +85,10 @@ const qualityTone = { GREEN: 'success', YELLOW: 'warning', RED: 'danger' };
 
 <template>
     <AuthenticatedLayout title="Conexión WhatsApp">
-        <PageHeader title="Conexión WhatsApp" description="Credenciales de la WhatsApp Cloud API de Meta. Se guardan cifradas y puedes cambiarlas sin reiniciar el sistema." />
+        <PageHeader title="Conexión WhatsApp" description="Credenciales de la WhatsApp Cloud API de Meta. Se guardan cifradas y puedes cambiarlas sin reiniciar el sistema.">
+            <!-- Enlace normal: la prueba necesita una carga completa con sus propias cabeceras. -->
+            <a :href="route('settings.whatsapp.coexistence')" class="text-sm font-medium text-fg-muted underline hover:text-fg">Probar coexistencia (QR)</a>
+        </PageHeader>
 
         <div class="mx-auto max-w-5xl space-y-4">
             <div class="grid gap-4 md:grid-cols-3">

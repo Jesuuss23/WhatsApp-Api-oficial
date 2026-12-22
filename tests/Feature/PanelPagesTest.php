@@ -23,6 +23,7 @@ class PanelPagesTest extends TestCase
             ['/settings/catalog'], ['/settings/system'], ['/settings/order-sync'], ['/settings/customer-messages'],
             ['/settings'], ['/delivery/dispatch'], ['/delivery/schedules'],
             ['/reports'], ['/reports/ai'], ['/delivery/settlement'], ['/settings/chat-routing'], ['/ai-prompt'], ['/ai-turns'],
+            ['/settings/whatsapp/coexistencia'],
         ];
     }
 
