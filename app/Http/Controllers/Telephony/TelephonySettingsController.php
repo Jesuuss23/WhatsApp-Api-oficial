@@ -24,7 +24,7 @@ class TelephonySettingsController extends Controller
     public function edit()
     {
         $s = TelephonySetting::current();
-        $monthStart = now('America/Lima')->startOfMonth()->utc();
+        $monthStart = now('America/Lima')->startOfMonth()->setTimezone(config('app.timezone'));
         $month = Call::where('started_at', '>=', $monthStart);
 
         return Inertia::render('Settings/Telephony', [

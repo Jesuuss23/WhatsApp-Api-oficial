@@ -281,6 +281,17 @@ class TelephonyTest extends TestCase
         $this->assertSame(120, $call->duration);
     }
 
+    public function test_calls_just_after_midnight_count_as_today(): void
+    {
+        $this->travelTo(now('America/Lima')->setTime(0, 30));
+        $this->configure();
+        Call::create(['provider_sid' => 'CA0', 'from' => '+51988888888', 'to' => '+15550001111', 'status' => 'completed', 'outcome' => 'missed', 'started_at' => now()]);
+
+        $this->actingAs(User::factory()->administrator()->create())
+            ->get(route('calls.index', ['from' => now('America/Lima')->toDateString(), 'to' => now('America/Lima')->toDateString()]))
+            ->assertInertia(fn (AssertableInertia $page) => $page->has('calls.data', 1)->where('stats.today', 1));
+    }
+
     public function test_the_calls_page_lists_calls_with_metrics_and_filters(): void
     {
         $this->configure();

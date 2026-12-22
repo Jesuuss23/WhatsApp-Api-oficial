@@ -44,8 +44,8 @@ class CallController extends Controller
                     $w->orWhereHas('contact', fn ($c) => $c->where('nombre_personalizado', 'like', "%{$term}%")->orWhere('nombre_whatsapp', 'like', "%{$term}%"));
                 });
             })
-            ->when($filters['from'] ?? null, fn ($q, $d) => $q->where('started_at', '>=', Carbon::parse($d, 'America/Lima')->startOfDay()->utc()))
-            ->when($filters['to'] ?? null, fn ($q, $d) => $q->where('started_at', '<=', Carbon::parse($d, 'America/Lima')->endOfDay()->utc()))
+            ->when($filters['from'] ?? null, fn ($q, $d) => $q->where('started_at', '>=', Carbon::parse($d, 'America/Lima')->startOfDay()->setTimezone(config('app.timezone'))))
+            ->when($filters['to'] ?? null, fn ($q, $d) => $q->where('started_at', '<=', Carbon::parse($d, 'America/Lima')->endOfDay()->setTimezone(config('app.timezone'))))
             ->latest('started_at')->latest('id')
             ->paginate(30)
             ->withQueryString();
@@ -101,8 +101,9 @@ class CallController extends Controller
 
     private function stats(): array
     {
-        $today = now('America/Lima')->startOfDay()->utc();
-        $month = now('America/Lima')->startOfMonth()->utc();
+        // Las fechas se guardan en la zona horaria de la app: el límite del día debe ir en esa misma zona.
+        $today = now('America/Lima')->startOfDay()->setTimezone(config('app.timezone'));
+        $month = now('America/Lima')->startOfMonth()->setTimezone(config('app.timezone'));
         $monthCalls = Call::where('started_at', '>=', $month);
         $answered = (clone $monthCalls)->where('outcome', 'answered');
 
